@@ -543,6 +543,13 @@ chapel_cathedral_send_info(u_int64_t magic)
 /*
  * Handle a cathedral packet by attempting to verifying and decrypting it.
  * If successful, check the inner offer type and handle accordingly.
+ *
+ * XXX - we currently do not yet check the COSK signature over the
+ * received cathedral offer. This is a later step in an upcoming diff,
+ * the cathedral communication is still protected by the shared
+ * cathedral-secret as it always has been.
+ *
+ * The cathedral checks out COSK signatures.
  */
 static void
 chapel_cathedral_packet(struct sanctum_packet *pkt, u_int64_t now)
