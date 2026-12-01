@@ -946,7 +946,7 @@ void	sanctum_offer_record(struct sanctum_offer_cache *,
 	    struct sanctum_offer *, int);
 void	sanctum_offer_prune(struct sanctum_offer_cache *);
 
-void	sanctum_shroud_key(const char *, int, u_int8_t *, size_t);
+int	sanctum_shroud_key(const char *, int, u_int8_t *, size_t);
 void	sanctum_shroud_identity_base(u_int64_t, u_int64_t, u_int32_t,
 	    u_int8_t *, size_t);
 void	sanctum_shroud_identity(const u_int8_t *, size_t,

@@ -78,9 +78,10 @@ sanctum_purgatory_tx(struct sanctum_proc *proc)
 	if (sanctum->mode != SANCTUM_MODE_CATHEDRAL &&
 	    (sanctum->flags & SANCTUM_FLAG_SHROUD) &&
 	    (sanctum->flags & SANCTUM_FLAG_CATHEDRAL_ACTIVE)) {
-		sanctum_shroud_key(sanctum->cathedral_secret,
+		if (sanctum_shroud_key(sanctum->cathedral_secret,
 		    SANCTUM_KDF_PURPOSE_SHROUD_CATHEDRAL,
-		    shroud_cathedral, sizeof(shroud_cathedral));
+		    shroud_cathedral, sizeof(shroud_cathedral)) == -1)
+			fatal("failed to derive cathedral shroud key");
 	}
 
 	sanctum_platform_purgatory_config(io->crypto);

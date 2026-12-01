@@ -1529,8 +1529,12 @@ chapel_shroud_derive(void)
 
 	nyfe_zeroize_register(key, sizeof(key));
 
-	sanctum_shroud_key(sanctum->secret,
-	    SANCTUM_KDF_PURPOSE_SHROUD_PEER, key, sizeof(key));
+	if (sanctum_shroud_key(sanctum->secret,
+	    SANCTUM_KDF_PURPOSE_SHROUD_PEER, key, sizeof(key)) == -1) {
+		nyfe_zeroize(key, sizeof(key));
+		sanctum_log(LOG_NOTICE, "failed to derive new shroud keys");
+		return;
+	}
 
 	sanctum_shroud_install(io->stx, key, sizeof(key));
 	sanctum_shroud_install(io->srx, key, sizeof(key));

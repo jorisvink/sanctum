@@ -1209,9 +1209,10 @@ sanctum_offer_record(struct sanctum_offer_cache *cache,
 /*
  * Calculate a shroud key using the given secret and other information.
  */
-void
+int
 sanctum_shroud_key(const char *path, int purpose, u_int8_t *out, size_t len)
 {
+	int		ret;
 	u_int64_t	flock_src, flock_dst;
 
 	PRECOND(path != NULL);
@@ -1229,7 +1230,9 @@ sanctum_shroud_key(const char *path, int purpose, u_int8_t *out, size_t len)
 		flock_dst &= ~SANCTUM_FLOCK_DOMAIN_MASK;
 	}
 
-	sanctum_base_key(path, flock_src, flock_dst, purpose, out, len);
+	ret = sanctum_base_key(path, flock_src, flock_dst, purpose, out, len);
+
+	return (ret);
 }
 
 /*
