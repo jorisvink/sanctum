@@ -83,8 +83,8 @@ sanctum_purgatory_tx(struct sanctum_proc *proc)
 		    shroud_cathedral, sizeof(shroud_cathedral));
 	}
 
-	sanctum_platform_sandbox(proc);
 	sanctum_platform_purgatory_config(io->crypto);
+	sanctum_platform_sandbox(proc);
 
 	running = 1;
 	sanctum_proc_started(proc);
