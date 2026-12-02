@@ -207,7 +207,9 @@ sanctum_packet_queue(struct sanctum_ring *ring, struct sanctum_packet *pkt)
 
 	PRECOND(ring != NULL);
 	PRECOND(pkt != NULL);
-	PRECOND(pkt->length <= SANCTUM_PACKET_DATA_LEN);
+
+	if (pkt->length > SANCTUM_PACKET_DATA_LEN)
+		return (-1);
 
 	pool = packet_pool_owner(pkt);
 	VERIFY(pool == packet_pool_domain(pkt->target));
